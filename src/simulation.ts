@@ -58,7 +58,7 @@ function getDeadNeighbors(neighbors: Cell[]): Cell[] {
     return deadNeighbors;
 }
 
-export function simulateGeneration(): void {
+export function simulateGeneration(): [number, number, Set<string>] {
     aliveCells.forEach((aliveCell) => {
         let coordinates: [number, number] = getCellCoordinates(aliveCell);
         let neighbors: Cell[] = getNeighbors(coordinates[0], coordinates[1]);
@@ -81,4 +81,12 @@ export function simulateGeneration(): void {
     })
     generation++;
     updatePopulation;
+    return [generation, population, aliveCells];
+}
+
+export function resetGame(): [number, number, Set<string>] {
+    generation = 0;
+    population = 0;
+    aliveCells.clear();
+    return [generation, population, aliveCells];
 }
