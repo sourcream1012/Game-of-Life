@@ -58,7 +58,7 @@ function getDeadNeighbors(neighbors: Cell[]): Cell[] {
     return deadNeighbors;
 }
 
-function simulateGeneration(): void {
+export function simulateGeneration(): void {
     aliveCells.forEach((aliveCell) => {
         let coordinates: [number, number] = getCellCoordinates(aliveCell);
         let neighbors: Cell[] = getNeighbors(coordinates[0], coordinates[1]);
