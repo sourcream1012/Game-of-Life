@@ -1,3 +1,5 @@
+import { renderGrid } from "./render.js";
+
 async function initCanvas(): Promise<void> {
     const response = await fetch("./config.json");
 
@@ -24,6 +26,8 @@ async function initCanvas(): Promise<void> {
 
     ctx.fillStyle = "black";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    renderGrid(ctx, canvas.width, canvas.height, config.cellSize);
 }
 
 initCanvas().catch(console.error);

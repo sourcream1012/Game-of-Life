@@ -1,19 +1,17 @@
-const element = document.getElementById("game");
+export function renderGrid(ctx: CanvasRenderingContext2D, width: number, height: number, cellSize: number): void {
+    ctx.strokeStyle = "grey";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
 
-if (!(element instanceof HTMLCanvasElement)) {
-    throw new Error("Canvas not found");
-}
+    for (let x = 0; x <= width; x += cellSize) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+    }
 
-const canvas: HTMLCanvasElement = element;
+    for (let y = 0; y <= height; y += cellSize) {
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+    }
 
-const context = canvas.getContext("2d");
-
-if (!context) {
-    throw new Error("Failed to get 2D context");
-}
-
-const ctx: CanvasRenderingContext2D = context;
-
-export function renderGrid(): void {
-    
+    ctx.stroke();
 }
