@@ -3,23 +3,6 @@
 <title>Game of Life</title>
 <body>
     <canvas id="game"></canvas>
-    <script type="module" src="./dist/index.js"></script>
-    <script>
-        async function initCanvas() {
-            try{
-                const response = await fetch("./config.json");
-                if(!response.ok) {
-                    throw new Error(`HTTP error. Status: ${response.status}`);
-                }
-                const config = await response.json();
-                const canvas = document.getElementById("game");
-                canvas.width = config.width;
-                canvas.height = config.height;
-            } catch (error){
-                console.error(`Failed to load canvas config:`, error)
-            }
-        }
-        initCanvas();
-    </script>
+    <script type="module" src="./dist/src/index.js"></script>
 </body>
 </html>
