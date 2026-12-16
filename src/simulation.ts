@@ -90,7 +90,7 @@ export function simulateGeneration(): [number, number, Set<string>] {
         })
     })
     generation++;
-    updatePopulation;
+    updatePopulation();
     return [generation, population, aliveCells];
 }
 
