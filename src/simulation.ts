@@ -58,6 +58,16 @@ function getDeadNeighbors(neighbors: Cell[]): Cell[] {
     return deadNeighbors;
 }
 
+export function addRandomCells(numCells: number, width: number, height: number): Set<string> {
+    for(let i: number = 0; i < numCells; i++) {
+        let x: number = Math.floor(Math.random() * width);
+        let y: number = Math.floor(Math.random() * height);
+        aliveCells.add(coordinatesToString(x, y));
+    }
+    updatePopulation();
+    return aliveCells;
+}
+
 export function simulateGeneration(): [number, number, Set<string>] {
     aliveCells.forEach((aliveCell) => {
         let coordinates: [number, number] = getCellCoordinates(aliveCell);

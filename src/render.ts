@@ -15,3 +15,11 @@ export function renderGrid(ctx: CanvasRenderingContext2D, width: number, height:
 
     ctx.stroke();
 }
+
+export function renderCells(ctx: CanvasRenderingContext2D, aliveCells: Set<string>, cellSize: number): void {
+    ctx.fillStyle = "white";
+    aliveCells.forEach((cell) => {
+        const [x, y] = cell.split(",").map(Number);
+        ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+    });
+}

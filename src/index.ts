@@ -1,4 +1,7 @@
-import { renderGrid } from "./render.js";
+import { renderGrid, renderCells } from "./render.js";
+import { simulateGeneration, addRandomCells } from "./simulation.js";
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function getConfig(): Promise<{ width: number; height: number; cellSize: number }> {
     const response = await fetch("./config.json");
@@ -45,10 +48,14 @@ async function initCanvas(): Promise<void> {
 async function main(): Promise<void> {
     const config = await getConfig();
     const ctx = getContext();
+    const numGenerations = 100;
 
-    initCanvas().catch((error) => {
+    await initCanvas().catch((error) => {
         console.error("Error initializing canvas:", error);
     });
+
+    let aliveCells: Set<string> = addRandomCells(200, config.width / config.cellSize, config.height / config.cellSize);
+    renderCells(ctx, aliveCells, config.cellSize);
 }
 
 main();
