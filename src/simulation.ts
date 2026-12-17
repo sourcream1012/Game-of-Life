@@ -28,7 +28,7 @@ function getNeighbors(x: number, y: number): [number, number, boolean][] {
             if(i == 0 && j == 0) {
                 continue;
             }
-            neighbors.push([i, j, isAlive(i, j)]);
+            neighbors.push([x + i, y + j, isAlive(x + i, y + j)]);
         }
     }
     return neighbors;
