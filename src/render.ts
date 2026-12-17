@@ -1,3 +1,8 @@
+export function clearGrid(ctx: CanvasRenderingContext2D, width: number, height: number): void {
+    ctx.fillStyle = "black";
+    ctx.fillRect(0, 0, width, height);
+}
+
 export function renderGrid(ctx: CanvasRenderingContext2D, width: number, height: number, cellSize: number): void {
     ctx.strokeStyle = "grey";
     ctx.lineWidth = 3;

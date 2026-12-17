@@ -69,30 +69,33 @@ export function addRandomCells(numCells: number, width: number, height: number):
 }
 
 export function simulateGeneration(): [number, number, Set<string>] {
-    aliveCells.forEach((aliveCell) => {
-        let coordinates: [number, number] = getCellCoordinates(aliveCell);
-        let neighbors: Cell[] = getNeighbors(coordinates[0], coordinates[1]);
-        let aliveNeighbors: Cell[] = getAliveNeighbors(neighbors);
-        let deadNeighbors: Cell[] = getDeadNeighbors(neighbors);
-        // 1. Any live cell with fewer than two live neighbours dies, as if by underpopulation.
-        // 2. Any live cell with two or three live neighbours lives on to the next generation.
-        // 3. Any live cell with more than three live neighbours dies, as if by overpopulation.
-        if(aliveNeighbors.length < 2 || aliveNeighbors.length > 3) {
-            aliveCells.delete(aliveCell);
-        }
-        // 4. Any dead cell with exactly three live neighbours becomes a live cell, as if by reproduction.
-        deadNeighbors.forEach((deadCell) => {
-            let deadCellNeighbors: Cell[] = getNeighbors(deadCell[0], deadCell[1]);
-            if(deadCellNeighbors.length == 3) {
-                deadCell[2] = true;
-                aliveCells.add(coordinatesToString(deadCell[0], deadCell[1]));
+    let nextAliveCells = new Set<string>();
+    aliveCells.forEach((cell) => {
+        const [x, y] = getCellCoordinates(cell);
+        const neighbors = getNeighbors(x, y);
+        const aliveNeighbors = getAliveNeighbors(neighbors);
+        const deadNeighbors = getDeadNeighbors(neighbors);
+        deadNeighbors.forEach((deadNeighbor) => {
+            const [dx, dy] = deadNeighbor;
+            const deadNeighborNeighbors = getNeighbors(dx, dy);
+            const aliveDeadNeighborNeighbors = getAliveNeighbors(deadNeighborNeighbors);
+            if(aliveDeadNeighborNeighbors.length === 3) {
+                console.log(`Cell born at (${dx}, ${dy})`);
+                nextAliveCells.add(coordinatesToString(dx, dy));
             }
-        })
-    })
+        });
+        if(aliveNeighbors.length === 2 || aliveNeighbors.length === 3) {
+            console.log(`Cell survives at (${x}, ${y})`);
+            nextAliveCells.add(cell);
+        }
+    });
     generation++;
     updatePopulation();
-    return [generation, population, aliveCells];
+    aliveCells = nextAliveCells;
+    return [generation, population, nextAliveCells];
 }
+
+// dev note: this is quite possibly the worst I've ever named constants and variables in my life, but if it works, don't touch it.
 
 export function resetGame(): [number, number, Set<string>] {
     generation = 0;

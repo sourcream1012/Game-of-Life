@@ -1,4 +1,4 @@
-import { renderGrid, renderCells } from "./render.js";
+import { clearGrid ,renderGrid, renderCells } from "./render.js";
 import { simulateGeneration, addRandomCells } from "./simulation.js";
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -54,8 +54,17 @@ async function main(): Promise<void> {
         console.error("Error initializing canvas:", error);
     });
 
-    let aliveCells: Set<string> = addRandomCells(200, config.width / config.cellSize, config.height / config.cellSize);
+    let aliveCells: Set<string> = addRandomCells(500, config.width / config.cellSize, config.height / config.cellSize);
     renderCells(ctx, aliveCells, config.cellSize);
+    for (let i = 0; i < numGenerations; i++) {
+        await sleep(500);
+        const [generation, population, newAliveCells] = simulateGeneration();
+        aliveCells = newAliveCells;
+        clearGrid(ctx, config.width, config.height);
+        renderGrid(ctx, config.width, config.height, config.cellSize);
+        renderCells(ctx, aliveCells, config.cellSize);
+        console.log(`Generation: ${generation}, Population: ${population}`);
+    }
 }
 
 main();
