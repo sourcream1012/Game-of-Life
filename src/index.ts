@@ -51,6 +51,7 @@ async function main(): Promise<void> {
 
     const pauseButton = document.getElementById("pause-button") as HTMLButtonElement | null;
     const resetButton = document.getElementById("reset-button") as HTMLButtonElement | null;
+    const randomButton = document.getElementById("random-button") as HTMLButtonElement | null;
 
     let simulating = false;
 
@@ -64,6 +65,15 @@ async function main(): Promise<void> {
         resetButton.addEventListener("click", () => {
             resetGame();
             simulating = false;
+            clearGrid(ctx, config.width, config.height);
+            renderGrid(ctx, config.width, config.height, config.cellSize);
+            renderCells(ctx, aliveCells, config.cellSize);
+        });
+    }
+    
+    if(randomButton) {
+        randomButton.addEventListener("click", () => {
+            aliveCells = addRandomCells(1000, config.width / config.cellSize, config.height / config.cellSize);
             clearGrid(ctx, config.width, config.height);
             renderGrid(ctx, config.width, config.height, config.cellSize);
             renderCells(ctx, aliveCells, config.cellSize);
