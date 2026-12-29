@@ -48,16 +48,31 @@ async function initCanvas(): Promise<void> {
 async function main(): Promise<void> {
     const config = await getConfig();
     const ctx = getContext();
-    const numGenerations = 100;
+
+    const pauseButton = document.getElementById("pause-button") as HTMLButtonElement | null;
+
+    let simulating = true;
+
+    if(pauseButton) {
+        pauseButton.addEventListener("click", () => {
+            simulating = !simulating;
+        });
+    }
 
     await initCanvas().catch((error) => {
         console.error("Error initializing canvas:", error);
     });
 
-    let aliveCells: Set<string> = addRandomCells(500, config.width / config.cellSize, config.height / config.cellSize);
+    let aliveCells: Set<string> = addRandomCells(1000, config.width / config.cellSize, config.height / config.cellSize);
     renderCells(ctx, aliveCells, config.cellSize);
-    for (let i = 0; i < numGenerations; i++) {
-        await sleep(500);
+
+    while(true) {
+        await sleep(75);
+
+        if(!simulating) {
+            continue;
+        }
+
         const [generation, population, newAliveCells] = simulateGeneration();
         aliveCells = newAliveCells;
         clearGrid(ctx, config.width, config.height);
