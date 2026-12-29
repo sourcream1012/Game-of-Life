@@ -1,5 +1,5 @@
 import { clearGrid ,renderGrid, renderCells } from "./render.js";
-import { simulateGeneration, addRandomCells } from "./simulation.js";
+import { simulateGeneration, addRandomCells, resetGame } from "./simulation.js";
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -50,12 +50,23 @@ async function main(): Promise<void> {
     const ctx = getContext();
 
     const pauseButton = document.getElementById("pause-button") as HTMLButtonElement | null;
+    const resetButton = document.getElementById("reset-button") as HTMLButtonElement | null;
 
-    let simulating = true;
+    let simulating = false;
 
     if(pauseButton) {
         pauseButton.addEventListener("click", () => {
             simulating = !simulating;
+        });
+    }
+    
+    if(resetButton) {
+        resetButton.addEventListener("click", () => {
+            resetGame();
+            simulating = false;
+            clearGrid(ctx, config.width, config.height);
+            renderGrid(ctx, config.width, config.height, config.cellSize);
+            renderCells(ctx, aliveCells, config.cellSize);
         });
     }
 
